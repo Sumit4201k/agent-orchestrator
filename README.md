@@ -13,9 +13,17 @@ Agent Orchestrator is an open-source platform for managing AI agents, tasks, and
 - Agent profiles with provider/model selection
 - Project management with project membership and RBAC
 - Task execution plus recurring scheduling
+- Real-time execution progress streaming over Server-Sent Events (SSE)
 - File upload and artifact-backed task workflows
 - Packaged CLI/runtime with full lifecycle management: `setup`, `run`, `restart`, `stop`, `status`, `health`, `logs`, `migrate`, `config`, `reset-password`, and `rotate-secrets`
 - React dashboard served by the backend or packaged runtime
+
+## Engineering highlights
+
+- **Type-safe Full-Stack Architecture:** Modular NestJS 11 REST API with Swagger/OpenAPI docs, class-validator DTOs, and a React 19 + TypeScript + TanStack Query frontend.
+- **Relational Persistence & Migrations:** PostgreSQL production schema managed via TypeORM migrations (with SQLite fallback for zero-config local CLI runs).
+- **Security & Access Control:** HTTP-only cookie JWT access/refresh token rotation, bcrypt password hashing, Helmet security headers, and project-scoped RBAC guards.
+- **Production Readiness:** Multi-stage Dockerfiles (`Dockerfile.api`, `Dockerfile.ui`), Docker Compose orchestration, and automated Jest + Vitest test suites.
 
 ## Planned direction
 
